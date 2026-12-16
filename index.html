@@ -205,6 +205,12 @@
       border: 2px solid rgba(246, 146, 255, .58);
       box-shadow: 0 18px 48px rgba(0,0,0,.42);
     }
+    .duo-section .duo-layout { display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: end; }
+    .duo-section img { width: 100%; display: block; border-radius: 22px; border: 2px solid rgba(246, 146, 255, .58); box-shadow: 0 18px 48px rgba(0,0,0,.42); }
+    .duo-section .duo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+    .duo-section figure { margin: 0; }
+    .duo-section figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 10px; }
+    @media (max-width: 760px) { .duo-section .duo-layout, .duo-section .duo-pair { grid-template-columns: 1fr; } .duo-section .duo-folded { max-width: 260px; margin: 0 auto; } }
     .premium-section {
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -367,6 +373,24 @@
         <article class="phone-shot"><h3>Reminders</h3><p>Stay organized with gentle reminders.</p><img src="assets/reminders.png" alt="Reminders screen" /></article>
         <article class="phone-shot"><h3>Her Mind</h3><p>A safer, more personal connection.</p><img src="assets/her-mind.png" alt="Her Mind thoughts screen" /></article>
         <article class="phone-shot"><h3>Memory</h3><p>She remembers the little things.</p><img src="assets/memory.png" alt="Memory screen" /></article>
+      </div>
+    </section>
+
+    <section class="section duo-section" id="duo" aria-labelledby="duo-title">
+      <div class="section-head">
+        <div>
+          <p class="label">New in 1.4</p>
+          <h2 id="duo-title">Made for iPhone Duo.</h2>
+        </div>
+        <p>Unfold your iPhone Duo and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
+      </div>
+      <div class="duo-layout">
+        <figure><img src="assets/duo-chat-unfolded.jpg" alt="Chat on iPhone Duo, unfolded, with her photo beside the conversation" loading="lazy" /><figcaption>Unfolded: her photo beside your chat</figcaption></figure>
+        <figure class="duo-folded"><img src="assets/duo-chat-folded.jpg" alt="Chat on iPhone Duo, folded" loading="lazy" /><figcaption>Folded: the front screen</figcaption></figure>
+      </div>
+      <div class="duo-pair">
+        <figure><img src="assets/duo-her-mind-unfolded.jpg" alt="Her Mind on iPhone Duo, thoughts beside memories" loading="lazy" /><figcaption>Her Mind</figcaption></figure>
+        <figure><img src="assets/duo-journal-unfolded.jpg" alt="Our Journal on iPhone Duo, weekly recap beside kept-forever entries" loading="lazy" /><figcaption>Our Journal</figcaption></figure>
       </div>
     </section>
 
