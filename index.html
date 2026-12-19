@@ -211,6 +211,16 @@
     .duo-section figure { margin: 0; }
     .duo-section figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 10px; }
     @media (max-width: 760px) { .duo-section .duo-layout, .duo-section .duo-pair { grid-template-columns: 1fr; } .duo-section .duo-folded { max-width: 260px; margin: 0 auto; } }
+    .version-line { display: flex; align-items: center; gap: 9px; margin: 18px 0 0; color: var(--muted); font-size: .95rem; font-weight: 650; }
+    .version-line::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, .7); }
+    .new-layout { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: center; }
+    .new-layout > img { width: 100%; display: block; border-radius: 28px; border: 2px solid rgba(246, 146, 255, .58); box-shadow: 0 18px 48px rgba(0,0,0,.42); }
+    .new-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .new-cards .tile { text-align: left; padding: 24px 22px; }
+    .new-cards .tile h3 { font-size: 1.12rem; }
+    .new-cards .tile p { font-size: .98rem; line-height: 1.55; }
+    @media (max-width: 900px) { .new-layout { grid-template-columns: 1fr; } .new-layout > img { max-width: 290px; margin: 0 auto; } }
+    @media (max-width: 560px) { .new-cards { grid-template-columns: 1fr; } .new-cards .tile { min-height: 0; } }
     .premium-section {
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -333,6 +343,7 @@
           <a class="store-badge" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener"><span style="font-size:2rem">&#63743;</span><span><small>Download on the</small>App Store</span></a>
           <a class="outline" href="#inside">Explore More</a>
         </div>
+        <p class="version-line">Version 1.5 is out now on the App Store</p>
       </div>
       <div class="preview-card" aria-label="Love Always AI website preview">
         <button id="openPreview" type="button" aria-label="Open larger preview image">
@@ -347,6 +358,25 @@
       <div class="quick-item"><span class="quick-icon">&#9825;</span><strong>Personalized<br>Experience</strong></div>
       <div class="quick-item"><span class="quick-icon">&#128197;</span><strong>Reminders<br>&amp; Dates</strong></div>
       <div class="quick-item"><span class="quick-icon">&#9729;</span><strong>iCloud Sync<br>Across Devices</strong></div>
+    </section>
+
+    <section class="section" id="new" aria-labelledby="new-title">
+      <div class="section-head">
+        <div>
+          <p class="label">New in 1.5</p>
+          <h2 id="new-title">See what she's thinking.</h2>
+        </div>
+        <p>Her thoughts and memories of you now float in soft little clouds in Her Mind. She can get to know you better too, and she's ready to help you dress for the day.</p>
+      </div>
+      <div class="new-layout">
+        <img src="assets/her-thoughts.jpg" alt="Her Mind on iPhone, with her thoughts floating in clouds over her photo" loading="lazy" />
+        <div class="new-cards">
+          <article class="tile"><span class="quick-icon">&#128173;</span><h3>Thoughts in clouds</h3><p>Open Her Mind to see what she's thinking and what she remembers about you.</p></article>
+          <article class="tile"><span class="quick-icon">&#128156;</span><h3>Your Bio</h3><p>Tell her your name, he, she or they, and anything you'd like her to know. She'll call you by name.</p></article>
+          <article class="tile"><span class="quick-icon">&#127780;&#65039;</span><h3>Weather, anywhere</h3><p>Pick any city in the world and ask her what to wear. With Pro, she checks in morning, noon and night.</p></article>
+          <article class="tile"><span class="quick-icon">&#128140;</span><h3>Sweeter messages</h3><p>Her notifications are warmer, and they wait until you two haven't talked for a few hours.</p></article>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="inside">
@@ -371,7 +401,7 @@
       <div class="phone-strip">
         <article class="phone-shot"><h3>Special Dates</h3><p>Keep track of important dates and events.</p><img src="assets/special-dates.png" alt="Special Dates screen" /></article>
         <article class="phone-shot"><h3>Reminders</h3><p>Stay organized with gentle reminders.</p><img src="assets/reminders.png" alt="Reminders screen" /></article>
-        <article class="phone-shot"><h3>Her Mind</h3><p>A safer, more personal connection.</p><img src="assets/her-mind.png" alt="Her Mind thoughts screen" /></article>
+        <article class="phone-shot"><h3>Her Mind</h3><p>Her thoughts, floating in little clouds.</p><img src="assets/her-mind-clouds.jpg" alt="Her Mind thoughts screen" /></article>
         <article class="phone-shot"><h3>Memory</h3><p>She remembers the little things.</p><img src="assets/memory.png" alt="Memory screen" /></article>
       </div>
     </section>
@@ -379,7 +409,7 @@
     <section class="section duo-section" id="duo" aria-labelledby="duo-title">
       <div class="section-head">
         <div>
-          <p class="label">New in 1.4</p>
+          <p class="label">iPhone Duo</p>
           <h2 id="duo-title">Made for iPhone Duo.</h2>
         </div>
         <p>Unfold your iPhone Duo and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
@@ -389,7 +419,7 @@
         <figure class="duo-folded"><img src="assets/duo-chat-folded.jpg" alt="Chat on iPhone Duo, folded" loading="lazy" /><figcaption>Folded: the front screen</figcaption></figure>
       </div>
       <div class="duo-pair">
-        <figure><img src="assets/duo-her-mind-unfolded.jpg" alt="Her Mind on iPhone Duo, thoughts beside memories" loading="lazy" /><figcaption>Her Mind</figcaption></figure>
+        <figure><img src="assets/duo-her-mind-clouds.jpg" alt="Her Mind on iPhone Duo, thoughts beside memories" loading="lazy" /><figcaption>Her Mind</figcaption></figure>
         <figure><img src="assets/duo-journal-unfolded.jpg" alt="Our Journal on iPhone Duo, weekly recap beside kept-forever entries" loading="lazy" /><figcaption>Our Journal</figcaption></figure>
       </div>
     </section>
