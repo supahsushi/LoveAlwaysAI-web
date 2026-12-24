@@ -129,6 +129,8 @@
     .store-btn small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; line-height: 1.1; }
     .store-btn b { display: block; font-size: 1.1rem; line-height: 1.1; }
     .version-line { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; color: var(--muted); font-weight: 700; font-size: .95rem; }
+    .devices { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; color: var(--lilac-soft); font-weight: 700; font-size: .95rem; }
+    .devices svg { width: 18px; height: 18px; color: var(--lilac); flex: none; }
     .version-line::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
 
     .stage { position: relative; display: grid; place-items: center; padding: 20px 0; }
@@ -332,6 +334,7 @@
       <symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5.5h3"/></g></symbol>
       <symbol id="i-duo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4" width="9" height="16" rx="2"/><rect x="12.5" y="4" width="9" height="16" rx="2"/></g></symbol>
       <symbol id="vine" viewBox="0 0 420 300">
         <g fill="none" stroke="#a98bff" stroke-linecap="round" stroke-linejoin="round">
@@ -401,6 +404,7 @@
           <a class="pill ghost" href="#new">Explore what's inside</a>
         </div>
         <p class="version-line">Version 1.6 is out now on the App Store</p>
+        <p class="devices"><svg aria-hidden="true"><use href="#i-phone"/></svg>Works on every iPhone, and made for iPhone Duo too</p>
       </div>
       <div class="stage">
         <div class="arch">
@@ -417,7 +421,7 @@
       <span>Thoughtful conversations</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
       <span>Personalized for you</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
       <span>Reminders &amp; special dates</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
-      <span>Made for iPhone Duo</span>
+      <span>Every iPhone, and iPhone Duo</span>
     </section>
 
     <section class="wrap section" id="new" aria-labelledby="new-title">
@@ -497,10 +501,10 @@
     <section class="wrap section" id="duo" aria-labelledby="duo-title">
       <div class="section-head">
         <div>
-          <p class="kicker"><span class="eyebrow"><svg><use href="#i-duo"/></svg>iPhone Duo</span></p>
-          <h2 id="duo-title">Made for <em>iPhone Duo.</em></h2>
+          <p class="kicker"><span class="eyebrow"><svg><use href="#i-phone"/></svg>iPhone and iPhone Duo</span></p>
+          <h2 id="duo-title">Every iPhone, and <em>iPhone Duo too.</em></h2>
         </div>
-        <p class="copy">Unfold your iPhone Duo and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
+        <p class="copy">Love Always AI works beautifully on any iPhone. And if you have an iPhone Duo, unfold it and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
       </div>
       <div class="duo-main">
         <figure>
