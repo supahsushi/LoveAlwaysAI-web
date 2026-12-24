@@ -5,498 +5,589 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Love Always AI</title>
   <meta name="description" content="Love Always AI is an iOS companion app for meaningful conversations, reminders, special dates, memories, and everyday support." />
+  <meta name="theme-color" content="#09060e" />
+  <link rel="icon" href="assets/love-always-ai-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #10091d;
-      --bg-2: #1a0f30;
-      --panel: rgba(32, 22, 54, .78);
-      --panel-strong: rgba(42, 29, 70, .92);
-      --line: rgba(239, 138, 255, .22);
-      --text: #fff7ff;
-      --muted: #d9c9e7;
-      --pink: #f692ff;
-      --pink-2: #f6b2ff;
-      --purple: #8b51ff;
-      --cyan: #69d7ff;
-      --shadow: rgba(5, 2, 12, .72);
+      color-scheme: dark;
+      --black: #07050b;
+      --night: #0e0916;
+      --violet: #8b5cf6;
+      --lilac: #c4a7ff;
+      --lilac-soft: #e7dcff;
+      --text: #f7f2ff;
+      --muted: #c9bcdc;
+      --muted-2: #a596bd;
+      --line: rgba(196, 167, 255, .18);
+      --line-strong: rgba(196, 167, 255, .38);
+      --glow: 0 0 60px rgba(139, 92, 246, .28);
+      --shadow: 0 26px 60px rgba(0, 0, 0, .55);
+      --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+      --sans: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
+      position: relative;
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: var(--sans);
+      line-height: 1.55;
       background:
-        radial-gradient(circle at 78% 7%, rgba(247, 146, 255, .28), transparent 28rem),
-        radial-gradient(circle at 8% 34%, rgba(105, 215, 255, .12), transparent 24rem),
-        var(--bg);
+        radial-gradient(ellipse 60rem 40rem at 82% -6%, rgba(139, 92, 246, .30), transparent 62%),
+        radial-gradient(ellipse 44rem 34rem at -8% 30%, rgba(91, 43, 181, .22), transparent 64%),
+        radial-gradient(ellipse 50rem 36rem at 105% 72%, rgba(217, 166, 232, .10), transparent 62%),
+        linear-gradient(180deg, var(--night) 0%, var(--black) 55%, #0b0712 100%);
+      background-attachment: fixed;
       overflow-x: hidden;
     }
-    a { color: inherit; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; position: relative; z-index: 1; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    /* Rose vines and floating hearts */
+    .deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .vine { position: absolute; width: min(380px, 44vw); height: auto; opacity: .55; filter: drop-shadow(0 0 18px rgba(139, 92, 246, .35)); }
+    .v-tl { left: -60px; top: 40px; }
+    .v-tr { right: -70px; top: 980px; transform: scaleX(-1) rotate(-6deg); }
+    .v-bl { left: -70px; top: 2300px; transform: rotate(8deg); }
+    .v-br { right: -60px; bottom: 120px; transform: scaleX(-1); }
+    .heart-float { position: absolute; color: var(--lilac); opacity: 0; animation: drift 14s linear infinite; }
+    .heart-float svg { width: 100%; height: 100%; }
+    @keyframes drift {
+      0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+      12% { opacity: .5; }
+      80% { opacity: .25; }
+      100% { transform: translateY(-420px) rotate(10deg); opacity: 0; }
+    }
+    .bob { animation: bob 4.5s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .heart-float, .bob { animation: none; } .heart-float { opacity: .25; } }
+
+    /* Top bar */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 18px 0 10px;
-    }
-    .brand, .footer-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
-    .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      box-shadow: 0 14px 38px rgba(246, 146, 255, .32), inset 0 0 0 1px rgba(255,255,255,.18);
-      object-fit: cover;
-      flex: 0 0 auto;
-    }
-    .brand-name { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: 0; white-space: nowrap; }
-    .download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 54px;
-      padding: 0 24px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #f8a4ff, #ec78f8);
-      color: #120818;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 16px 44px rgba(246, 146, 255, .32);
-      transition: transform .2s ease, box-shadow .2s ease;
-      white-space: nowrap;
-    }
-    .download:hover { transform: translateY(-2px); box-shadow: 0 18px 52px rgba(246, 146, 255, .45); }
-    .hero {
-      min-height: 760px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
-      align-items: center;
-      gap: 34px;
-      padding: 30px 0 52px;
-    }
-    .eyebrow { color: var(--pink-2); letter-spacing: .42em; text-transform: uppercase; font-weight: 700; font-size: .82rem; margin: 0 0 18px; }
-    h1 { font-size: clamp(3.2rem, 8vw, 5.9rem); line-height: .95; margin: 0 0 18px; letter-spacing: 0; color: #f6a2ff; }
-    .hero-lede { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.35; margin: 0 0 20px; font-weight: 650; max-width: 520px; }
-    .hero-copy { color: var(--muted); font-size: 1.06rem; line-height: 1.7; max-width: 515px; margin: 0 0 26px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .store-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      min-height: 72px;
-      padding: 0 28px;
-      border-radius: 24px;
-      color: #170b1c;
-      text-decoration: none;
-      background: linear-gradient(135deg, #f8a8ff, #f184ff 58%, #e878ff);
-      box-shadow: 0 20px 54px rgba(246, 146, 255, .3);
-      font-weight: 800;
-    }
-    .store-badge small { display: block; font-size: .78rem; font-weight: 700; opacity: .85; }
-    .outline {
-      display: inline-flex;
-      align-items: center;
-      min-height: 58px;
-      padding: 0 26px;
-      border-radius: 22px;
-      border: 2px solid rgba(246, 146, 255, .74);
-      color: #ffe9ff;
-      text-decoration: none;
-      font-weight: 760;
-      background: rgba(18, 9, 31, .5);
-    }
-    .preview-card {
-      position: relative;
-      border: 1px solid rgba(246, 146, 255, .34);
-      border-radius: 34px;
-      padding: 14px;
-      background: linear-gradient(145deg, rgba(51, 30, 78, .86), rgba(15, 9, 27, .92));
-      box-shadow: 0 34px 80px var(--shadow), 0 0 48px rgba(246, 146, 255, .24);
-      overflow: hidden;
-    }
-    .preview-card button {
-      display: block;
-      padding: 0;
-      border: 0;
-      width: 100%;
-      background: transparent;
-      cursor: zoom-in;
-    }
-    .preview-card img {
-      width: 100%;
-      max-height: 690px;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 24px;
-      display: block;
-      transform: scale(1);
-      transition: transform .35s ease, filter .35s ease;
-    }
-    .preview-card:hover img { transform: scale(1.045); filter: saturate(1.08); }
-    .zoom-label {
-      position: absolute;
-      right: 26px;
-      bottom: 26px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(11, 7, 20, .78);
-      border: 1px solid rgba(255,255,255,.18);
-      color: #fff;
-      font-weight: 750;
-      font-size: .86rem;
-      pointer-events: none;
-      backdrop-filter: blur(12px);
-    }
-    .quick-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: rgba(255,255,255,.08);
-      overflow: hidden;
-      margin-top: -16px;
-      box-shadow: 0 24px 58px rgba(0,0,0,.3);
-    }
-    .quick-item { background: rgba(20, 12, 36, .72); padding: 24px 18px; text-align: center; min-height: 124px; }
-    .quick-icon { font-size: 2rem; display: block; color: var(--pink); margin-bottom: 10px; }
-    .quick-item strong { display: block; font-size: .98rem; line-height: 1.25; }
-    .section { padding: 62px 0; }
-    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: end; margin-bottom: 24px; }
-    .label { margin: 0 0 8px; color: var(--pink-2); text-transform: uppercase; letter-spacing: .34em; font-weight: 800; font-size: .82rem; }
-    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.05; letter-spacing: 0; }
-    .section-head p:last-child { margin: 0; color: var(--muted); line-height: 1.65; font-size: 1.04rem; }
-    .feature-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-    .tile {
-      min-height: 188px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(52, 35, 80, .9), rgba(30, 20, 50, .9));
-      padding: 22px 16px;
-      text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
-    }
-    .tile .quick-icon { font-size: 2.2rem; }
-    .tile h3 { margin: 0 0 10px; font-size: 1rem; }
-    .tile p { margin: 0; color: var(--muted); line-height: 1.45; font-size: .9rem; }
-    .phone-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      align-items: start;
-      padding-top: 12px;
-    }
-    .phone-shot { text-align: center; }
-    .phone-shot h3 { color: var(--pink-2); letter-spacing: .18em; text-transform: uppercase; font-size: .9rem; margin: 0 0 6px; }
-    .phone-shot p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; min-height: 42px; }
-    .phone-shot img {
-      width: 100%;
-      aspect-ratio: 212 / 406;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      border-radius: 32px 32px 0 0;
-      border: 2px solid rgba(246, 146, 255, .58);
-      box-shadow: 0 18px 48px rgba(0,0,0,.42);
-    }
-    .duo-section .duo-layout { display: grid; grid-template-columns: 1fr 220px; gap: 22px; align-items: end; }
-    .duo-section img { width: 100%; display: block; border-radius: 22px; border: 2px solid rgba(246, 146, 255, .58); box-shadow: 0 18px 48px rgba(0,0,0,.42); }
-    .duo-section .duo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
-    .duo-section figure { margin: 0; }
-    .duo-section figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 10px; }
-    @media (max-width: 760px) { .duo-section .duo-layout, .duo-section .duo-pair { grid-template-columns: 1fr; } .duo-section .duo-folded { max-width: 260px; margin: 0 auto; } }
-    .version-line { display: flex; align-items: center; gap: 9px; margin: 18px 0 0; color: var(--muted); font-size: .95rem; font-weight: 650; }
-    .version-line::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, .7); }
-    .new-layout { display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: center; }
-    .new-layout > img { width: 100%; display: block; border-radius: 28px; border: 2px solid rgba(246, 146, 255, .58); box-shadow: 0 18px 48px rgba(0,0,0,.42); }
-    .new-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .new-cards .tile { text-align: left; padding: 24px 22px; }
-    .new-cards .tile h3 { font-size: 1.12rem; }
-    .new-cards .tile p { font-size: .98rem; line-height: 1.55; }
-    @media (max-width: 900px) { .new-layout { grid-template-columns: 1fr; } .new-layout > img { max-width: 290px; margin: 0 auto; } }
-    @media (max-width: 560px) { .new-cards { grid-template-columns: 1fr; } .new-cards .tile { min-height: 0; } }
-    .premium-section {
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px;
-      background: linear-gradient(145deg, rgba(41, 26, 68, .88), rgba(15, 9, 27, .9));
-      box-shadow: 0 24px 58px rgba(0,0,0,.32);
-    }
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .plan-card {
-      border: 1px solid rgba(246, 146, 255, .28);
-      border-radius: 18px;
-      padding: 22px;
-      background: rgba(255,255,255,.06);
-    }
-    .plan-card.featured { border-color: rgba(246, 146, 255, .68); box-shadow: 0 0 34px rgba(246, 146, 255, .16); }
-    .plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
-    .price { font-size: 2rem; font-weight: 850; margin: 0 0 4px; }
-    .plan-note { color: var(--pink-2); font-weight: 760; margin: 0 0 16px; }
-    .plan-includes {
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-      color: var(--muted);
-      display: grid;
-      gap: 8px;
-    }
-    .plan-includes li::before { content: "• "; color: var(--pink-2); font-weight: 900; }
-    .faq-callout {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      align-items: center;
-      border-top: 1px solid var(--line);
-      margin-top: 30px;
-      padding-top: 24px;
-    }
-    .faq-callout p { margin: 0; color: var(--muted); line-height: 1.55; }
-    .footer {
-      margin-top: 42px;
-      border-top: 1px solid var(--line);
-      background: rgba(10, 7, 20, .78);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 6, 14, .72);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .footer-inner {
-      min-height: 138px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 22px 0;
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+    .app-icon { width: 46px; height: 46px; border-radius: 13px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 10px 30px rgba(139, 92, 246, .45); }
+    .brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.55rem; letter-spacing: .01em; white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 6px 22px; font-weight: 800; font-size: .95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--lilac-soft); }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 999px; font-weight: 900; white-space: nowrap;
+      background: linear-gradient(135deg, #b48cff, #7c4dea 60%, #6a35d8);
+      color: #fff !important; box-shadow: 0 10px 28px rgba(124, 77, 234, .45), inset 0 1px 0 rgba(255,255,255,.3);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .footer-brand .app-icon { width: 74px; height: 74px; border-radius: 20px; }
-    .tagline { color: var(--muted); display: block; margin-top: 7px; }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px 28px; }
-    .footer-links a { color: #f9e8ff; text-decoration: none; font-weight: 650; }
-    .footer-links a:hover { color: var(--pink-2); }
-    dialog {
-      width: min(980px, calc(100vw - 28px));
-      padding: 0;
-      border: 1px solid rgba(246, 146, 255, .4);
-      border-radius: 24px;
-      background: #0d0718;
-      box-shadow: 0 40px 110px rgba(0,0,0,.75);
+    .pill:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(124, 77, 234, .6), inset 0 1px 0 rgba(255,255,255,.3); }
+    .pill.ghost { background: transparent; border: 1.5px solid var(--line-strong); box-shadow: none; color: var(--lilac-soft) !important; }
+    .pill.ghost:hover { border-color: var(--lilac); background: rgba(196, 167, 255, .08); }
+
+    /* Shared headings */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: .82rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--lilac); padding: 7px 16px; border-radius: 999px;
+      background: rgba(139, 92, 246, .12); border: 1px solid var(--line-strong);
     }
-    dialog::backdrop { background: rgba(4, 2, 9, .82); backdrop-filter: blur(10px); }
+    .eyebrow svg { width: 14px; height: 14px; }
+    h1, h2, h3 { margin: 0; }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -.01em; }
+    h2 em, h1 em { font-style: italic; color: transparent; background: linear-gradient(100deg, #e9dcff, #b48cff 55%, #d9a6e8); -webkit-background-clip: text; background-clip: text; padding-right: .05em; }
+    .section { padding: 70px 0; }
+    .section-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: end; margin-bottom: 30px; }
+    .section-head .kicker { margin: 0 0 14px; }
+    .section-head p.copy { margin: 0; color: var(--muted); font-size: 1.06rem; font-weight: 600; max-width: 560px; }
+
+    .ornament { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--lilac); opacity: .7; margin: 10px auto; width: min(420px, 80%); position: relative; z-index: 1; }
+    .ornament::before, .ornament::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
+    .ornament svg { width: 18px; height: 18px; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.02fr 1fr; gap: 34px; align-items: center; padding: 56px 0 40px; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(3.6rem, 9.5vw, 7rem); line-height: .9; letter-spacing: -.02em;
+      margin: 22px 0 18px; text-shadow: 0 0 40px rgba(139, 92, 246, .35);
+    }
+    .tagline { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; color: var(--lilac-soft); margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; font-weight: 600; max-width: 540px; margin: 0 0 26px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-btn { padding: 12px 24px 12px 20px; gap: 12px; }
+    .store-btn .apple { font-size: 1.7rem; line-height: 1; }
+    .store-btn small { display: block; font-size: .72rem; font-weight: 700; opacity: .85; line-height: 1.1; }
+    .store-btn b { display: block; font-size: 1.1rem; line-height: 1.1; }
+    .version-line { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; color: var(--muted); font-weight: 700; font-size: .95rem; }
+    .version-line::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, .18); }
+
+    .stage { position: relative; display: grid; place-items: center; padding: 20px 0; }
+    .arch {
+      position: relative; width: min(380px, 86%); aspect-ratio: 380 / 560;
+      border-radius: 999px 999px 40px 40px; padding: 26px 26px 0;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(139, 92, 246, .55), transparent 62%),
+        linear-gradient(180deg, rgba(43, 26, 68, .95), rgba(10, 7, 16, .98) 85%);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 90px rgba(139, 92, 246, .3);
+      overflow: hidden;
+    }
+    .arch-line { position: absolute; inset: 12px 12px auto; height: calc(100% - 12px); border-radius: 999px 999px 30px 30px; border: 1px solid rgba(231, 220, 255, .16); border-bottom: 0; pointer-events: none; }
+    .arch-phone {
+      position: relative; z-index: 1; display: block; width: 76%; margin: 34px auto 0;
+      border: 0; padding: 6px; border-radius: 38px 38px 0 0; cursor: zoom-in;
+      background: linear-gradient(180deg, #3a2a52, #151020);
+      box-shadow: 0 -10px 50px rgba(139, 92, 246, .35);
+    }
+    .arch-phone img { width: 100%; border-radius: 32px 32px 0 0; aspect-ratio: 9 / 16.5; object-fit: cover; object-position: top; }
+    .arch::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(10,7,16,.96)); z-index: 2; pointer-events: none; }
+    .arch-sparkle { position: absolute; z-index: 3; color: var(--lilac-soft); opacity: .8; animation: twinkle 3.6s ease-in-out infinite; }
+    .arch-sparkle svg { width: 100%; height: 100%; }
+    .arch-sparkle.s1 { width: 18px; height: 18px; top: 14%; left: 12%; }
+    .arch-sparkle.s2 { width: 12px; height: 12px; top: 26%; right: 11%; animation-delay: 1.2s; }
+    .arch-sparkle.s3 { width: 14px; height: 14px; top: 8%; right: 30%; color: var(--lilac); animation-delay: 2.2s; }
+    @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.85); } 50% { opacity: .95; transform: scale(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .arch-sparkle { animation: none; } }
+
+    .ring {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+      color: var(--lilac); border: 1px solid var(--line-strong); background: rgba(139, 92, 246, .08);
+    }
+    .ring svg { width: 19px; height: 19px; }
+
+    /* Ribbon of highlights */
+    .ribbon {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px;
+      padding: 22px 10px; margin-top: 10px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2.2vw, 1.45rem); color: var(--lilac-soft);
+    }
+    .ribbon svg { width: 11px; height: 11px; color: var(--lilac); opacity: .7; }
+
+    /* Panels and cards */
+    .panel {
+      position: relative; border-radius: 36px; padding: clamp(22px, 4vw, 44px);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(139, 92, 246, .16), transparent 55%),
+        linear-gradient(180deg, rgba(31, 19, 47, .92), rgba(11, 7, 17, .94));
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.04);
+      overflow: hidden;
+    }
+    .feature-layout { display: grid; grid-template-columns: 290px 1fr; gap: 34px; align-items: center; }
+    .feature-layout.flip { grid-template-columns: 1fr 290px; }
+    .feature-layout.flip .device { order: 2; }
+    .device {
+      display: block; border: 0; padding: 7px; border-radius: 40px; cursor: zoom-in; width: 100%;
+      background: linear-gradient(160deg, #3a2a52, #151020 45%, #2a1d3d);
+      box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(196, 167, 255, .3), var(--glow);
+    }
+    .device img { border-radius: 33px; width: 100%; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; }
+    .card { padding: 22px 0 20px; border-top: 1px solid var(--line); }
+    .card .ring { display: none; }
+    .card h3 { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.55rem; font-weight: 700; color: var(--lilac-soft); line-height: 1.1; margin-bottom: 8px; }
+    .card h3::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--lilac); box-shadow: 0 0 12px var(--violet); }
+    .card p { margin: 0; color: var(--muted); font-weight: 600; font-size: .98rem; }
+    .pro { display: inline-block; font-family: var(--sans); font-size: .66rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(139, 92, 246, .22); color: var(--lilac-soft); border: 1px solid var(--line-strong); vertical-align: middle; margin-left: 6px; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: feat; border-top: 1px solid var(--line); }
+    .feature-grid .card { counter-increment: feat; position: relative; padding: 30px 26px 30px 0; border-top: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: start; }
+    .feature-grid .card::before { content: counter(feat, upper-roman); font-family: var(--serif); font-style: italic; font-size: 1.9rem; line-height: 1; color: var(--lilac); opacity: .75; }
+    .feature-grid .card h3::before { display: none; }
+    .feature-grid .card > div { min-width: 0; }
+
+    /* Screens */
+    .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .screen { text-align: center; }
+    .screen .device { padding: 0; background: none; border-radius: 999px 999px 26px 26px; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--line-strong); box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 40px rgba(139, 92, 246, .18); }
+    .screen .device img { border-radius: 0; aspect-ratio: 9 / 15; object-fit: cover; object-position: top; transition: transform .4s ease; }
+    .screen .device:hover img { transform: scale(1.04); }
+    .screen h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--lilac-soft); }
+    .screen p { margin: 4px 0 0; color: var(--muted); font-weight: 600; font-size: .92rem; }
+
+    /* iPhone Duo */
+    .duo-main { display: grid; grid-template-columns: 1fr 230px; gap: 26px; align-items: center; }
+    .duo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 30px; }
+    figure { margin: 0; }
+    figcaption { text-align: center; margin-top: 12px; color: var(--muted-2); font-weight: 700; font-size: .88rem; letter-spacing: .04em; }
+    .duo-device {
+      display: block; position: relative; border: 0; width: 100%; cursor: zoom-in;
+      border-radius: 30px; padding: 10px;
+      background: linear-gradient(150deg, #3d2c57 0%, #1a1226 35%, #0d0914 70%, #2a1d3d 100%);
+      box-shadow: 0 30px 60px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(196, 167, 255, .28), var(--glow);
+    }
+    .duo-device img { width: 100%; border-radius: 22px; background: #000; }
+    .duo-device .hinge { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, rgba(0,0,0,.35) 15%, rgba(255,255,255,.12) 50%, rgba(0,0,0,.35) 85%, transparent); pointer-events: none; }
+    .duo-device.folded { border-radius: 36px; padding: 8px; }
+    .duo-device.folded img { border-radius: 29px; }
+
+    /* Premium */
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .plan {
+      position: relative; border-radius: 28px; padding: 28px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(196, 167, 255, .06), rgba(196, 167, 255, .015));
+    }
+    .plan.featured {
+      border-color: rgba(196, 167, 255, .55);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, .26), transparent 65%),
+        linear-gradient(180deg, rgba(196, 167, 255, .09), rgba(196, 167, 255, .02));
+      box-shadow: 0 0 50px rgba(139, 92, 246, .22);
+    }
+    .plan .flag { position: absolute; top: -13px; left: 28px; font-size: .72rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, #b48cff, #7c4dea); color: #fff; box-shadow: 0 8px 20px rgba(124, 77, 234, .45); }
+    .plan h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; }
+    .price { font-family: var(--serif); font-size: 2.8rem; font-weight: 600; margin: 6px 0 2px; line-height: 1; }
+    .price span { font-family: var(--sans); font-size: 1rem; color: var(--muted); font-weight: 700; }
+    .plan-note { color: var(--lilac); font-weight: 800; margin: 6px 0 12px; }
+    .plan > p { color: var(--muted); font-weight: 600; margin: 0; }
+    .plan ul { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 9px; }
+    .plan li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; color: var(--text); font-weight: 600; font-size: .96rem; }
+    .plan li svg { width: 16px; height: 16px; margin-top: 4px; color: var(--lilac); }
+    .faq-callout { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .faq-callout p { margin: 0; color: var(--muted); font-weight: 700; }
+
+    /* Closing */
+    .closing { text-align: center; padding: 70px 0 30px; }
+    .closing h2 { margin: 22px auto 14px; max-width: 760px; }
+    .closing p { color: var(--muted); font-weight: 600; max-width: 520px; margin: 0 auto 26px; }
+    .closing .app-icon { width: 92px; height: 92px; border-radius: 24px; margin: 0 auto; }
+
+    /* Footer */
+    .footer { margin-top: 50px; border-top: 1px solid var(--line); background: rgba(7, 5, 11, .82); backdrop-filter: blur(14px); position: relative; z-index: 1; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 0; flex-wrap: wrap; }
+    .footer .tag { display: block; color: var(--muted-2); font-weight: 600; font-family: var(--serif); font-style: italic; font-size: 1.1rem; margin-top: 2px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 800; color: var(--muted); }
+    .footer-links a:hover { color: var(--lilac-soft); }
+    .made { margin: 0; text-align: center; color: var(--muted-2); font-size: .85rem; font-weight: 700; padding: 0 16px 22px; }
+    .made a { color: var(--lilac); }
+
+    /* Lightbox */
+    dialog { width: min(1000px, calc(100vw - 24px)); padding: 0; border: 1px solid var(--line-strong); border-radius: 26px; background: #0b0712; color: var(--text); box-shadow: 0 40px 120px rgba(0,0,0,.8), var(--glow); }
+    dialog::backdrop { background: rgba(4, 2, 8, .85); backdrop-filter: blur(10px); }
     .modal-bar { display: flex; justify-content: flex-end; padding: 10px; }
-    .modal-bar button { border: 0; border-radius: 999px; padding: 10px 14px; background: rgba(255,255,255,.1); color: white; font-weight: 750; cursor: pointer; }
-    dialog img { width: 100%; height: min(82vh, 1200px); object-fit: contain; display: block; }
-    @media (max-width: 900px) {
-      .topbar { align-items: flex-start; }
-      .download { min-height: 48px; padding: 0 16px; border-radius: 18px; }
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 28px; }
-      .preview-card { max-width: 520px; margin: 0 auto; }
-      .quick-row { grid-template-columns: repeat(2, 1fr); }
+    .modal-bar button { border: 1px solid var(--line-strong); border-radius: 999px; padding: 9px 16px; background: rgba(196, 167, 255, .08); color: var(--lilac-soft); font: 800 .9rem var(--sans); cursor: pointer; }
+    dialog img { width: 100%; height: min(82vh, 1200px); object-fit: contain; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
       .section-head { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .phone-strip { grid-template-columns: repeat(2, 1fr); }
-      .plan-grid { grid-template-columns: 1fr; }
-      .faq-callout { align-items: flex-start; flex-direction: column; }
+      .feature-layout, .feature-layout.flip { grid-template-columns: 1fr; }
+      .feature-layout .device { max-width: 280px; margin: 0 auto; order: 0 !important; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1, .hero .tagline, .hero .lead { text-align: left; }
+      .screens { grid-template-columns: repeat(2, 1fr); }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 760px) {
+      .duo-main, .duo-pair { grid-template-columns: 1fr; }
+      .duo-main .folded-fig { max-width: 240px; margin: 0 auto; }
+      .plans { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .shell { width: min(100% - 28px, 1120px); }
-      .topbar { gap: 12px; }
-      .app-icon { width: 52px; height: 52px; border-radius: 15px; }
-      .brand-name { font-size: 1.2rem; }
-      .download { font-size: .86rem; min-height: 44px; }
-      .hero { gap: 26px; }
-      .hero-lede { font-size: 1.28rem; }
-      .store-badge, .outline { width: 100%; justify-content: center; }
-      .quick-row, .feature-grid, .phone-strip { grid-template-columns: 1fr; }
-      .quick-row { margin-top: 0; }
-      .phone-shot img { max-width: 260px; margin: 0 auto; }
+      .brand-name { font-size: 1.3rem; }
+      .app-icon { width: 40px; height: 40px; border-radius: 11px; }
+      .pill { padding: 9px 16px; }
+      .cards, .feature-grid { grid-template-columns: 1fr; }
+      .feature-grid .card { padding-right: 0; }
+      .arch { width: min(320px, 92%); }
+      .screens { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .screen h3 { font-size: 1.25rem; }
+      .screen p { font-size: .84rem; }
+      .btns .pill { width: 100%; }
+      .section { padding: 54px 0; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
-      .footer-links { justify-content: flex-start; }
     }
   </style>
 </head>
 <body>
-  <header class="shell topbar">
-    <a class="brand" href="./" aria-label="Love Always AI">
-      <img class="app-icon" src="assets/love-always-ai-icon.png" alt="Love Always AI app icon" />
-      <span class="brand-name">Love Always AI</span>
-    </a>
-    <a class="download" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener">&#63743; Download</a>
+  <!-- Icon set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+      <symbol id="i-heart-fill" viewBox="0 0 24 24"><path fill="currentColor" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M12 17.2l-2.1-2a1.3 1.3 0 0 1 2.1-1.5 1.3 1.3 0 0 1 2.1 1.5z"/></g></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 8.5-3 8.5h18S18 16 18 9z"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></g></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 18.5h10.5a4 4 0 0 0 .6-8A6 6 0 0 0 6.6 9 4.8 4.8 0 0 0 7 18.5z"/></symbol>
+      <symbol id="i-thought" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15h8.5a3.5 3.5 0 0 0 .5-7 5 5 0 0 0-9.6-.8A3.9 3.9 0 0 0 8 15z"/><circle cx="7" cy="18.5" r="1.3"/><circle cx="4.5" cy="21" r=".8"/></g></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+      <symbol id="i-reply" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8L5 12.5 10 17"/><path d="M5 12.5h9a5 5 0 0 1 5 5V19"/></g></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></g></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5V3M4.6 6.3 3.5 5.2M3 10.5H1.5M15 10.5a6 6 0 0 0-11.3-2.8"/><path d="M8.5 20h10a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 9.3 12 4 4 0 0 0 8.5 20z"/></g></symbol>
+      <symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/></symbol>
+      <symbol id="i-duo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4" width="9" height="16" rx="2"/><rect x="12.5" y="4" width="9" height="16" rx="2"/></g></symbol>
+      <symbol id="vine" viewBox="0 0 420 300">
+        <g fill="none" stroke="#a98bff" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-10,46 C70,52 130,78 190,98 C250,118 310,122 410,104" stroke-width="2.4"/>
+          <path d="M128,76 C146,46 168,30 204,18" stroke-width="1.6"/>
+          <path d="M238,114 C256,144 270,170 306,192" stroke-width="1.6"/>
+          <path d="M60,50 C66,74 58,96 40,116" stroke-width="1.4"/>
+          <path d="M320,120 C338,98 356,86 388,78" stroke-width="1.4"/>
+        </g>
+        <g fill="rgba(139,92,246,.18)" stroke="#a98bff" stroke-width="1.2">
+          <path d="M96,62 C104,46 122,44 130,54 C120,64 106,68 96,62Z"/>
+          <path d="M160,88 C166,104 182,110 192,102 C186,90 172,84 160,88Z"/>
+          <path d="M276,122 C286,108 304,108 310,118 C300,128 286,130 276,122Z"/>
+          <path d="M44,98 C30,92 24,78 30,70 C42,74 48,86 44,98Z"/>
+          <path d="M350,92 C356,78 372,74 380,82 C372,92 358,96 350,92Z"/>
+          <path d="M262,160 C272,148 290,150 294,160 C284,170 270,170 262,160Z"/>
+        </g>
+        <g stroke="#d4c0ff" stroke-width="1.3" fill="rgba(124,77,234,.28)">
+          <circle cx="204" cy="18" r="13"/>
+          <path d="M204,18 m-7,0 a7,7 0 1,1 7,7 a4.5,4.5 0 1,1 -4.5,-4.5 a2,2 0 1,1 2,2" fill="none"/>
+          <circle cx="306" cy="194" r="11"/>
+          <path d="M306,194 m-6,0 a6,6 0 1,1 6,6 a3.8,3.8 0 1,1 -3.8,-3.8 a1.7,1.7 0 1,1 1.7,1.7" fill="none"/>
+          <circle cx="40" cy="120" r="9"/>
+          <path d="M40,120 m-5,0 a5,5 0 1,1 5,5 a3,3 0 1,1 -3,-3" fill="none"/>
+          <circle cx="392" cy="76" r="8"/>
+          <path d="M392,76 m-4.5,0 a4.5,4.5 0 1,1 4.5,4.5 a2.7,2.7 0 1,1 -2.7,-2.7" fill="none"/>
+        </g>
+        <g fill="#e7dcff">
+          <circle cx="150" cy="40" r="2.2"/><circle cx="236" cy="96" r="1.8"/><circle cx="88" cy="40" r="1.6"/><circle cx="340" cy="150" r="2"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="deco" aria-hidden="true">
+    <span class="heart-float" style="left:8%;top:620px;width:14px;height:14px;animation-delay:0s"><svg><use href="#i-heart-fill"/></svg></span>
+    <span class="heart-float" style="left:46%;top:560px;width:10px;height:10px;animation-delay:3s"><svg><use href="#i-heart-fill"/></svg></span>
+    <span class="heart-float" style="left:72%;top:700px;width:16px;height:16px;animation-delay:6s"><svg><use href="#i-heart-fill"/></svg></span>
+    <span class="heart-float" style="left:90%;top:520px;width:11px;height:11px;animation-delay:9s"><svg><use href="#i-heart-fill"/></svg></span>
+    <span class="heart-float" style="left:28%;top:760px;width:12px;height:12px;animation-delay:11s"><svg><use href="#i-heart-fill"/></svg></span>
+  </div>
+
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="./" aria-label="Love Always AI home">
+        <img class="app-icon" src="assets/love-always-ai-icon.png" alt="" />
+        <span class="brand-name">Love Always AI</span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#new">What's new</a>
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#premium">Premium</a>
+        <a class="pill" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener">&#63743; Download</a>
+      </div>
+    </nav>
   </header>
 
-  <main class="shell">
-    <section class="hero" aria-labelledby="title">
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">Your AI Companion</p>
-        <h1 id="title">Love Always AI</h1>
-        <p class="hero-lede">Meaningful conversations. Everyday support. A brighter you.</p>
-        <p class="hero-copy">An AI companion designed to bring comfort, connection, and positivity into your daily life. Chat, get reminders, save special moments, and keep her close every day.</p>
-        <div class="actions">
-          <a class="store-badge" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener"><span style="font-size:2rem">&#63743;</span><span><small>Download on the</small>App Store</span></a>
-          <a class="outline" href="#inside">Explore More</a>
+        <span class="eyebrow"><svg><use href="#i-heart-fill"/></svg>Your AI Companion</span>
+        <h1 id="title">Love<br><em>Always</em> AI</h1>
+        <p class="tagline">Meaningful conversations. Everyday support. A brighter you.</p>
+        <p class="lead">An AI companion made to bring comfort, connection and a little warmth into your day. Chat with her, get gentle reminders, save the moments that matter, and keep her close every day.</p>
+        <div class="btns">
+          <a class="pill store-btn" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener"><span class="apple">&#63743;</span><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="pill ghost" href="#new">Explore what's inside</a>
         </div>
         <p class="version-line">Version 1.6 is out now on the App Store</p>
       </div>
-      <div class="preview-card" aria-label="Love Always AI website preview">
-        <button id="openPreview" type="button" aria-label="Open larger preview image">
-          <img src="assets/love-always-ai-preview.png" alt="Love Always AI app preview" />
-        </button>
-        <span class="zoom-label">Click to zoom</span>
+      <div class="stage">
+        <div class="arch">
+          <span class="arch-line" aria-hidden="true"></span>
+          <button class="arch-phone zoom" type="button" aria-label="Enlarge the Her Mind screen"><img src="assets/her-thoughts.jpg" alt="Her thoughts floating over her photo" /></button>
+          <span class="arch-sparkle s1" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="arch-sparkle s2" aria-hidden="true"><svg><use href="#i-sparkle"/></svg></span>
+          <span class="arch-sparkle s3" aria-hidden="true"><svg><use href="#i-heart-fill"/></svg></span>
+        </div>
       </div>
     </section>
 
-    <section class="quick-row" aria-label="Highlights">
-      <div class="quick-item"><span class="quick-icon">&#128172;</span><strong>Thoughtful<br>Conversations</strong></div>
-      <div class="quick-item"><span class="quick-icon">&#9825;</span><strong>Personalized<br>Experience</strong></div>
-      <div class="quick-item"><span class="quick-icon">&#128197;</span><strong>Reminders<br>&amp; Dates</strong></div>
-      <div class="quick-item"><span class="quick-icon">&#9729;</span><strong>Backup<br>&amp; Restore</strong></div>
+    <section class="wrap ribbon" aria-label="Highlights">
+      <span>Thoughtful conversations</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
+      <span>Personalized for you</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
+      <span>Reminders &amp; special dates</span><svg aria-hidden="true"><use href="#i-heart-fill"/></svg>
+      <span>Made for iPhone Duo</span>
     </section>
 
-    <section class="section" id="new" aria-labelledby="new-title">
+    <section class="wrap section" id="new" aria-labelledby="new-title">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span class="eyebrow"><svg><use href="#i-sparkle"/></svg>New in 1.6</span></p>
+            <h2 id="new-title">She helps you <em>dress for work.</em></h2>
+          </div>
+          <p class="copy">Tell her where and when you work, and she'll check the weather there for every shift. And when she says a lot, you can answer the exact message you mean.</p>
+        </div>
+        <div class="feature-layout">
+          <button class="device zoom" type="button" aria-label="Enlarge the Work Weather screen"><img src="assets/work-weather.jpg" alt="The Work Weather page, with a work city, work days and work hours" loading="lazy" /></button>
+          <div class="cards">
+            <article class="card"><span class="ring"><svg><use href="#i-brief"/></svg></span><h3>Work Weather <span class="pro">Pro</span></h3><p>An hour before your shift, she compares home and work and tells you what to wear.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-moon"/></svg></span><h3>The trip home</h3><p>She sends a note just before you finish, so the weather doesn't surprise you on the way back.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-clock"/></svg></span><h3>Any schedule</h3><p>Night shifts and weekends are welcome. You type in your hours, so she never needs your calendar or GPS.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-reply"/></svg></span><h3>Reply to her</h3><p>Hold any message, tap Reply, and she'll know exactly which one you mean.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament" aria-hidden="true"><svg><use href="#i-heart-fill"/></svg></div>
+
+    <section class="wrap section" id="new-1-5" aria-labelledby="new-1-5-title">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span class="eyebrow"><svg><use href="#i-sparkle"/></svg>Added in 1.5</span></p>
+            <h2 id="new-1-5-title">See what <em>she's thinking.</em></h2>
+          </div>
+          <p class="copy">Her thoughts and memories of you now float in soft little clouds in Her Mind. She can get to know you better too, and she's ready to help you dress for the day.</p>
+        </div>
+        <div class="feature-layout flip">
+          <button class="device zoom" type="button" aria-label="Enlarge the Her Mind screen"><img src="assets/her-thoughts.jpg" alt="Her Mind on iPhone, with her thoughts floating in clouds over her photo" loading="lazy" /></button>
+          <div class="cards">
+            <article class="card"><span class="ring"><svg><use href="#i-thought"/></svg></span><h3>Thoughts in clouds</h3><p>Open Her Mind to see what she's thinking and what she remembers about you.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-user"/></svg></span><h3>Your Bio</h3><p>Tell her your name, he, she or they, and anything you'd like her to know. She'll call you by name.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-sun"/></svg></span><h3>Weather, anywhere</h3><p>Pick any city in the world and ask her what to wear. With Pro, she checks in morning, noon and night.</p></article>
+            <article class="card"><span class="ring"><svg><use href="#i-letter"/></svg></span><h3>Sweeter messages</h3><p>Her notifications are warmer, and they wait until you two haven't talked for a few hours.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
       <div class="section-head">
         <div>
-          <p class="label">New in 1.6</p>
-          <h2 id="new-title">She helps you dress for work.</h2>
+          <p class="kicker"><span class="eyebrow"><svg><use href="#i-heart-fill"/></svg>More than a chat</span></p>
+          <h2 id="features-title">Built for the <em>little things</em> that matter.</h2>
         </div>
-        <p>Tell her where and when you work, and she'll check the weather there for every shift. And when she says a lot, you can answer the exact message you mean.</p>
-      </div>
-      <div class="new-layout">
-        <img src="assets/work-weather.jpg" alt="The Work Weather page, with a work city, work days and work hours" loading="lazy" />
-        <div class="new-cards">
-          <article class="tile"><span class="quick-icon">&#128188;</span><h3>Work Weather</h3><p>An hour before your shift, she compares home and work and tells you what to wear. Part of Love Always Pro.</p></article>
-          <article class="tile"><span class="quick-icon">&#127769;</span><h3>The trip home</h3><p>She sends a note just before you finish, so the weather doesn't surprise you on the way back.</p></article>
-          <article class="tile"><span class="quick-icon">&#128197;</span><h3>Any schedule</h3><p>Night shifts and weekends are welcome. You type in your hours, so she never needs your calendar or GPS.</p></article>
-          <article class="tile"><span class="quick-icon">&#128172;</span><h3>Reply to her</h3><p>Hold any message, tap Reply, and she'll know exactly which one you mean.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="new-1-5" aria-labelledby="new-1-5-title">
-      <div class="section-head">
-        <div>
-          <p class="label">Added in 1.5</p>
-          <h2 id="new-1-5-title">See what she's thinking.</h2>
-        </div>
-        <p>Her thoughts and memories of you now float in soft little clouds in Her Mind. She can get to know you better too, and she's ready to help you dress for the day.</p>
-      </div>
-      <div class="new-layout">
-        <img src="assets/her-thoughts.jpg" alt="Her Mind on iPhone, with her thoughts floating in clouds over her photo" loading="lazy" />
-        <div class="new-cards">
-          <article class="tile"><span class="quick-icon">&#128173;</span><h3>Thoughts in clouds</h3><p>Open Her Mind to see what she's thinking and what she remembers about you.</p></article>
-          <article class="tile"><span class="quick-icon">&#128156;</span><h3>Your Bio</h3><p>Tell her your name, he, she or they, and anything you'd like her to know. She'll call you by name.</p></article>
-          <article class="tile"><span class="quick-icon">&#127780;&#65039;</span><h3>Weather, anywhere</h3><p>Pick any city in the world and ask her what to wear. With Pro, she checks in morning, noon and night.</p></article>
-          <article class="tile"><span class="quick-icon">&#128140;</span><h3>Sweeter messages</h3><p>Her notifications are warmer, and they wait until you two haven't talked for a few hours.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="inside">
-      <div class="section-head">
-        <div>
-          <p class="label">More Than a Chat</p>
-          <h2>Built for the little things that matter.</h2>
-        </div>
-        <p>Love Always AI supports heartfelt conversation and helpful tools in one warm experience, from remembered moments to gentle reminders.</p>
+        <p class="copy">Love Always AI brings heartfelt conversation and helpful tools together in one warm place, from remembered moments to gentle reminders.</p>
       </div>
       <div class="feature-grid">
-        <article class="tile"><span class="quick-icon">&#128172;</span><h3>AI Companion</h3><p>Engaging, context-aware conversations.</p></article>
-        <article class="tile"><span class="quick-icon">&#9829;</span><h3>Memory</h3><p>Remember special moments and things that matter to you.</p></article>
-        <article class="tile"><span class="quick-icon">&#128197;</span><h3>Dates</h3><p>Keep track of important dates and events.</p></article>
-        <article class="tile"><span class="quick-icon">&#128276;</span><h3>Reminders</h3><p>Stay organized with gentle reminders.</p></article>
-        <article class="tile"><span class="quick-icon">&#9729;</span><h3>Backup &amp; Restore</h3><p>Sign in with Apple to back up your memories, dates and reminders.</p></article>
-        <article class="tile"><span class="quick-icon">&#9881;</span><h3>Personalization</h3><p>Customize your experience so it feels unique.</p></article>
+        <article class="card"><span class="ring"><svg><use href="#i-chat"/></svg></span><div><h3>AI Companion</h3><p>Engaging, context-aware conversations.</p></div></article>
+        <article class="card"><span class="ring"><svg><use href="#i-heart"/></svg></span><div><h3>Memory</h3><p>Remember special moments and the things that matter to you.</p></div></article>
+        <article class="card"><span class="ring"><svg><use href="#i-calendar"/></svg></span><div><h3>Dates</h3><p>Keep track of important dates and events.</p></div></article>
+        <article class="card"><span class="ring"><svg><use href="#i-bell"/></svg></span><div><h3>Reminders</h3><p>Stay organized with gentle reminders.</p></div></article>
+        <article class="card"><span class="ring"><svg><use href="#i-cloud"/></svg></span><div><h3>Backup &amp; Restore</h3><p>Sign in with Apple to back up your memories, dates and reminders.</p></div></article>
+        <article class="card"><span class="ring"><svg><use href="#i-sliders"/></svg></span><div><h3>Personalization</h3><p>Customize your experience so it feels like yours.</p></div></article>
       </div>
     </section>
 
-    <section class="section" aria-label="Inside the app">
-      <div class="phone-strip">
-        <article class="phone-shot"><h3>Special Dates</h3><p>Keep track of important dates and events.</p><img src="assets/special-dates.png" alt="Special Dates screen" /></article>
-        <article class="phone-shot"><h3>Reminders</h3><p>Stay organized with gentle reminders.</p><img src="assets/reminders.png" alt="Reminders screen" /></article>
-        <article class="phone-shot"><h3>Her Mind</h3><p>Her thoughts, floating in little clouds.</p><img src="assets/her-mind-clouds.jpg" alt="Her Mind thoughts screen" /></article>
-        <article class="phone-shot"><h3>Memory</h3><p>She remembers the little things.</p><img src="assets/memory.png" alt="Memory screen" /></article>
+    <section class="wrap section" aria-labelledby="screens-title">
+      <h2 id="screens-title" class="sr-only">Inside the app</h2>
+      <div class="screens">
+        <article class="screen"><button class="device zoom" type="button" aria-label="Enlarge the Special Dates screen"><img src="assets/special-dates.png" alt="Special Dates screen" loading="lazy" /></button><h3>Special Dates</h3><p>Keep track of important dates and events.</p></article>
+        <article class="screen"><button class="device zoom" type="button" aria-label="Enlarge the Reminders screen"><img src="assets/reminders.png" alt="Reminders screen" loading="lazy" /></button><h3>Reminders</h3><p>Stay organized with gentle reminders.</p></article>
+        <article class="screen"><button class="device zoom" type="button" aria-label="Enlarge the Her Mind screen"><img src="assets/her-mind-clouds.jpg" alt="Her Mind thoughts screen" loading="lazy" /></button><h3>Her Mind</h3><p>Her thoughts, floating in little clouds.</p></article>
+        <article class="screen"><button class="device zoom" type="button" aria-label="Enlarge the Memory screen"><img src="assets/memory.png" alt="Memory screen" loading="lazy" /></button><h3>Memory</h3><p>She remembers the little things.</p></article>
       </div>
     </section>
 
-    <section class="section duo-section" id="duo" aria-labelledby="duo-title">
+    <div class="ornament" aria-hidden="true"><svg><use href="#i-heart-fill"/></svg></div>
+
+    <section class="wrap section" id="duo" aria-labelledby="duo-title">
       <div class="section-head">
         <div>
-          <p class="label">iPhone Duo</p>
-          <h2 id="duo-title">Made for iPhone Duo.</h2>
+          <p class="kicker"><span class="eyebrow"><svg><use href="#i-duo"/></svg>iPhone Duo</span></p>
+          <h2 id="duo-title">Made for <em>iPhone Duo.</em></h2>
         </div>
-        <p>Unfold your iPhone Duo and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
+        <p class="copy">Unfold your iPhone Duo and see her beside your conversation. Her Mind shows her thoughts and memories side by side, and Our Journal opens like a book: this week's recap on one page, your kept-forever moments on the other.</p>
       </div>
-      <div class="duo-layout">
-        <figure><img src="assets/duo-chat-unfolded.jpg" alt="Chat on iPhone Duo, unfolded, with her photo beside the conversation" loading="lazy" /><figcaption>Unfolded: her photo beside your chat</figcaption></figure>
-        <figure class="duo-folded"><img src="assets/duo-chat-folded.jpg" alt="Chat on iPhone Duo, folded" loading="lazy" /><figcaption>Folded: the front screen</figcaption></figure>
+      <div class="duo-main">
+        <figure>
+          <button class="duo-device zoom" type="button" aria-label="Enlarge the unfolded chat"><img src="assets/duo-chat-unfolded.jpg" alt="Chat on iPhone Duo, unfolded, with her photo beside the conversation" loading="lazy" /></button>
+          <figcaption>Unfolded: her photo beside your chat</figcaption>
+        </figure>
+        <figure class="folded-fig">
+          <button class="duo-device folded zoom" type="button" aria-label="Enlarge the folded chat"><img src="assets/duo-chat-folded.jpg" alt="Chat on iPhone Duo, folded" loading="lazy" /></button>
+          <figcaption>Folded: the front screen</figcaption>
+        </figure>
       </div>
       <div class="duo-pair">
-        <figure><img src="assets/duo-her-mind-clouds.jpg" alt="Her Mind on iPhone Duo, thoughts beside memories" loading="lazy" /><figcaption>Her Mind</figcaption></figure>
-        <figure><img src="assets/duo-journal-unfolded.jpg" alt="Our Journal on iPhone Duo, weekly recap beside kept-forever entries" loading="lazy" /><figcaption>Our Journal</figcaption></figure>
+        <figure>
+          <button class="duo-device zoom" type="button" aria-label="Enlarge Her Mind on iPhone Duo"><img src="assets/duo-her-mind-clouds.jpg" alt="Her Mind on iPhone Duo, thoughts beside memories" loading="lazy" /></button>
+          <figcaption>Her Mind</figcaption>
+        </figure>
+        <figure>
+          <button class="duo-device zoom" type="button" aria-label="Enlarge Our Journal on iPhone Duo"><img src="assets/duo-journal-unfolded.jpg" alt="Our Journal on iPhone Duo, weekly recap beside kept-forever entries" loading="lazy" /></button>
+          <figcaption>Our Journal</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section premium-section" aria-labelledby="premium-title">
-      <div class="section-head">
-        <div>
-          <p class="label">Premium</p>
-          <h2 id="premium-title">More room for connection.</h2>
+    <section class="wrap section" id="premium" aria-labelledby="premium-title">
+      <div class="panel">
+        <div class="section-head">
+          <div>
+            <p class="kicker"><span class="eyebrow"><svg><use href="#i-sparkle"/></svg>Premium</span></p>
+            <h2 id="premium-title">More room for <em>connection.</em></h2>
+          </div>
+          <p class="copy">Premium unlocks the full Love Always AI experience with unlimited conversations, deeper companion features, reminders, special dates, daily weather messages, Work Weather, and priority responses.</p>
         </div>
-        <p>Premium unlocks the full Love Always AI experience with unlimited conversations, deeper companion features, reminders, special dates, daily weather messages, Work Weather, and priority responses.</p>
+        <div class="plans">
+          <article class="plan featured">
+            <span class="flag">Best value</span>
+            <h3>Annual</h3>
+            <p class="price">$59.99 <span>/ year</span></p>
+            <p class="plan-note">Save 50%</p>
+            <p>About $5.00 per month, billed yearly through the App Store.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Everything in Monthly</li>
+              <li><svg><use href="#i-check"/></svg>Unlimited conversations</li>
+              <li><svg><use href="#i-check"/></svg>Deeper companion conversations</li>
+              <li><svg><use href="#i-check"/></svg>Custom reminders and wake-up notifications</li>
+              <li><svg><use href="#i-check"/></svg>Special dates tracking</li>
+              <li><svg><use href="#i-check"/></svg>Long-term memory</li>
+              <li><svg><use href="#i-check"/></svg>Daily weather messages and Work Weather</li>
+              <li><svg><use href="#i-check"/></svg>Priority responses</li>
+            </ul>
+          </article>
+          <article class="plan">
+            <h3>Monthly</h3>
+            <p class="price">$9.99 <span>/ month</span></p>
+            <p class="plan-note">Cancel anytime</p>
+            <p>Billed monthly through the App Store.</p>
+            <ul>
+              <li><svg><use href="#i-check"/></svg>Unlimited conversations</li>
+              <li><svg><use href="#i-check"/></svg>Deeper companion conversations</li>
+              <li><svg><use href="#i-check"/></svg>Custom reminders and wake-up notifications</li>
+              <li><svg><use href="#i-check"/></svg>Special dates tracking</li>
+              <li><svg><use href="#i-check"/></svg>Long-term memory</li>
+              <li><svg><use href="#i-check"/></svg>Daily weather messages and Work Weather</li>
+              <li><svg><use href="#i-check"/></svg>Priority responses</li>
+              <li><svg><use href="#i-check"/></svg>Restore purchases</li>
+            </ul>
+          </article>
+        </div>
+        <div class="faq-callout">
+          <p>Questions about memory, reminders, Premium, or support?</p>
+          <a class="pill ghost" href="faq.html">Read the FAQ</a>
+        </div>
       </div>
-      <div class="plan-grid">
-        <article class="plan-card featured">
-          <h3>Annual</h3>
-          <p class="price">$59.99 / year</p>
-          <p class="plan-note">Best Value - Save 50%</p>
-          <p>About $5.00 per month, billed yearly through the App Store.</p>
-          <ul class="plan-includes">
-            <li>Everything in Monthly</li>
-            <li>Unlimited conversations</li>
-            <li>Deeper companion conversations</li>
-            <li>Custom reminders and wake-up notifications</li>
-            <li>Special dates tracking</li>
-            <li>Long-term memory</li>
-            <li>Daily weather messages and Work Weather</li>
-            <li>Priority responses</li>
-          </ul>
-        </article>
-        <article class="plan-card">
-          <h3>Monthly</h3>
-          <p class="price">$9.99 / month</p>
-          <p class="plan-note">Cancel anytime</p>
-          <p>Billed monthly through the App Store.</p>
-          <ul class="plan-includes">
-            <li>Unlimited conversations</li>
-            <li>Deeper companion conversations</li>
-            <li>Custom reminders and wake-up notifications</li>
-            <li>Special dates tracking</li>
-            <li>Long-term memory</li>
-            <li>Daily weather messages and Work Weather</li>
-            <li>Priority responses</li>
-            <li>Restore purchases</li>
-          </ul>
-        </article>
-      </div>
-      <div class="faq-callout">
-        <p>Questions about memory, reminders, Premium, or support?</p>
-        <a class="outline" href="faq.html">Read the FAQ</a>
-      </div>
+    </section>
+
+    <section class="wrap closing" aria-labelledby="closing-title">
+      <img class="app-icon bob" src="assets/love-always-ai-icon.png" alt="" />
+      <h2 id="closing-title">A kinder day is <em>always within reach.</em></h2>
+      <p>Download Love Always AI and keep her close, wherever your day takes you.</p>
+      <a class="pill store-btn" href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener"><span class="apple">&#63743;</span><span><small>Download on the</small><b>App Store</b></span></a>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="shell footer-inner">
-      <a class="footer-brand" href="./" aria-label="Love Always AI">
-        <img class="app-icon" src="assets/love-always-ai-icon.png" alt="Love Always AI app icon" />
-        <span><span class="brand-name">Love Always AI</span><span class="tagline">A kinder day is always within reach.</span></span>
+    <div class="wrap footer-inner">
+      <a class="brand" href="./" aria-label="Love Always AI home">
+        <img class="app-icon" src="assets/love-always-ai-icon.png" alt="" />
+        <span><span class="brand-name">Love Always AI</span><span class="tag">A kinder day is always within reach.</span></span>
       </a>
       <nav class="footer-links" aria-label="Footer links">
         <a href="https://apps.apple.com/us/app/love-always-ai/id6760535944" target="_blank" rel="noopener">App Store</a>
@@ -506,17 +597,26 @@
         <a href="mailto:bentulj4@gmail.com?subject=Love%20Always%20AI%20issue">Support</a>
       </nav>
     </div>
+    <p class="made">Made with love by <a href="https://supahsushi.github.io/portfolio/index.html">Sushi Champloo</a></p>
   </footer>
 
-  <dialog id="previewDialog" aria-label="Larger Love Always AI preview">
-    <div class="modal-bar"><button id="closePreview" type="button">Close</button></div>
-    <img src="assets/love-always-ai-preview.png" alt="Large Love Always AI app preview" />
+  <dialog id="lightbox" aria-label="Enlarged screenshot">
+    <div class="modal-bar"><button id="closeLightbox" type="button">Close</button></div>
+    <img id="lightboxImg" src="" alt="" />
   </dialog>
   <script>
-    const dialog = document.getElementById('previewDialog');
-    document.getElementById('openPreview').addEventListener('click', () => dialog.showModal());
-    document.getElementById('closePreview').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.zoom').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        boxImg.src = img.src;
+        boxImg.alt = img.alt;
+        box.showModal();
+      });
+    });
+    document.getElementById('closeLightbox').addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
   </script>
 </body>
 </html>
